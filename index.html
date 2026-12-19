@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NonClient – pobierz</title>
+<style>
+  :root { --bg:#0b0f1a; --panel:#141a2b; --line:#262f48; --text:#e8eaf3; --muted:#9aa3bd; --accent:#8b7cf6; --accent2:#a99cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  /* Tło na html i body + pełna wysokość = brak białych pasków */
+  html { background:var(--bg); width:100%; min-height:100%; overflow-x:hidden; }
+  body { background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.5;
+         width:100%; min-height:100vh; min-height:100dvh; overflow-x:hidden; }
+  .wrap { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
+  header { text-align:center; padding:30px 0 40px; }
+  .logo { font-size:52px; font-weight:800; letter-spacing:-1px; }
+  .logo span { color:var(--accent); }
+  .tag { color:var(--muted); font-size:18px; margin-top:6px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:16px 34px; border-radius:12px;
+         background:var(--accent); color:#fff; font-size:19px; font-weight:700; text-decoration:none;
+         box-shadow:0 8px 30px rgba(139,124,246,.35); transition:transform .15s, background .15s; }
+  .btn:hover { background:var(--accent2); transform:translateY(-2px); }
+  .btn svg { width:22px; height:22px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:12px; }
+  h2 { font-size:22px; margin:44px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:16px; }
+  .card b { display:block; margin-bottom:4px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .vers { display:flex; flex-wrap:wrap; gap:8px; }
+  .v { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:14px; }
+  .v.f { border-color:#5a4fb0; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; }
+  td { padding:10px 14px; border-bottom:1px solid var(--line); font-size:15px; }
+  td:first-child { width:150px; }
+  kbd { background:#222a40; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:2px 8px; font-family:inherit; font-size:13px; white-space:nowrap; }
+  ol { padding-left:22px; color:var(--muted); }
+  ol li { margin:6px 0; }
+  ol b { color:var(--text); }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:50px; }
+  @media (max-width:520px) {
+    .logo { font-size:40px; }
+    .btn { padding:14px 24px; font-size:17px; }
+    td:first-child { width:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Non<span>Client</span></div>
+    <div class="tag">Launcher Minecraft z wbudowanym HUD – od 1.7.10 do 26.x</div>
+    <a class="btn" href="https://github.com/TeodorS432577/Non-client" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg>
+      Pobierz NonClient.exe
+    </a>
+    <div class="meta">Windows 10 / 11 · ok. 72 MB · wersja 2.0.0</div>
+  </header>
+
+  <h2>Co jest w HUD</h2>
+  <div class="grid">
+    <div class="card"><b>FPS i CPS</b><p>Klatki na sekundę i kliknięcia lewym/prawym przyciskiem.</p></div>
+    <div class="card"><b>Keystrokes</b><p>Podgląd WASD, myszki i spacji na ekranie.</p></div>
+    <div class="card"><b>Zbroja i efekty</b><p>Wytrzymałość zbroi i czas działania mikstur.</p></div>
+    <div class="card"><b>Koordynaty</b><p>X, Y, Z i kierunek, w którą stronę patrzysz.</p></div>
+    <div class="card"><b>Zoom i Fullbright</b><p>Przybliżenie jak w Lunarze i pełna jasność.</p></div>
+    <div class="card"><b>Toggle Sprint</b><p>Sprint włączany jednym klawiszem.</p></div>
+  </div>
+
+  <h2>Klawisze</h2>
+  <table>
+    <tr><td><kbd>Prawy Shift</kbd></td><td>Menu HUD – włączanie modułów i przesuwanie myszką</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Zoom</td></tr>
+    <tr><td><kbd>V</kbd></td><td>Toggle Sprint</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Fullbright</td></tr>
+  </table>
+
+  <h2>Wspierane wersje</h2>
+  <div class="vers">
+    <span class="v">26.1 – 26.4.1</span>
+    <span class="v">1.21 – 1.21.11</span>
+    <span class="v">1.20 – 1.20.6</span>
+    <span class="v">1.19 – 1.19.4</span>
+    <span class="v">1.18 – 1.18.2</span>
+    <span class="v">1.17 – 1.17.1</span>
+    <span class="v">1.16 – 1.16.5</span>
+    <span class="v f">1.12.2 (Forge)</span>
+    <span class="v f">1.8.9 (Forge)</span>
+    <span class="v f">1.7.10 (Forge)</span>
+  </div>
+
+  <h2>Jak zainstalować</h2>
+  <ol>
+    <li>Kliknij <b>Pobierz NonClient.exe</b> i zapisz plik, np. na Pulpicie.</li>
+    <li>Uruchom plik. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</li>
+    <li>Wpisz nick, wybierz wersję przyciskiem wersji i kliknij <b>Graj</b>.</li>
+    <li>Launcher sam pobierze grę, Javę, Fabric lub Forge i mod HUD.</li>
+  </ol>
+
+  <footer>NonClient · nie jest powiązany z Mojang ani Microsoft</footer>
+</div>
+</body>
+</html>
