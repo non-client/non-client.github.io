@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NonClient – pobierz</title>
+<style>
+  :root { --bg:#0b0f1a; --panel:#141a2b; --line:#262f48; --text:#e8eaf3; --muted:#9aa3bd; --accent:#8b7cf6; --accent2:#a99cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:var(--bg); width:100%; min-height:100%; overflow-x:hidden; }
+  body { background:var(--bg); color:var(--text); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.5;
+         width:100%; min-height:100vh; min-height:100dvh; overflow-x:hidden; }
+  .wrap { max-width:960px; margin:0 auto; padding:40px 20px 60px; }
+  header { text-align:center; padding:30px 0 40px; }
+  .logo { font-size:52px; font-weight:800; letter-spacing:-1px; }
+  .logo span { color:var(--accent); }
+  .tag { color:var(--muted); font-size:18px; margin-top:6px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:16px 34px; border-radius:12px;
+         background:var(--accent); color:#fff; font-size:19px; font-weight:700; text-decoration:none; border:0; cursor:pointer;
+         box-shadow:0 8px 30px rgba(139,124,246,.35); transition:transform .15s, background .15s; }
+  .btn:hover { background:var(--accent2); transform:translateY(-2px); }
+  .btn svg { width:22px; height:22px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:12px; }
+  h2 { font-size:22px; margin:44px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:16px; }
+  .card b { display:block; margin-bottom:4px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .vers { display:flex; flex-wrap:wrap; gap:8px; }
+  .v { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:14px; }
+  .v.f { border-color:#5a4fb0; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; }
+  td { padding:10px 14px; border-bottom:1px solid var(--line); font-size:15px; }
+  td:first-child { width:150px; }
+  kbd { background:#222a40; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:2px 8px; font-family:inherit; font-size:13px; white-space:nowrap; }
+
+  ol { padding-left:22px; color:var(--muted); }
+  ol li { margin:6px 0; }
+  ol b { color:var(--text); }
+
+  /* Opinie */
+  #opinie { display:none; margin-top:50px; }
+  #opinie.show { display:block; animation:fade .4s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .rev-box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .rev-info { color:var(--muted); font-size:14px; margin-bottom:16px; }
+  .thanks { background:rgba(139,124,246,.12); border:1px solid #5a4fb0; border-radius:10px; padding:12px 16px; margin-bottom:16px; font-size:15px; }
+  .rev-locked { text-align:center; color:var(--muted); font-size:14px; margin-top:44px; }
+
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:50px; }
+  @media (max-width:520px) {
+    .logo { font-size:40px; }
+    .btn { padding:14px 24px; font-size:17px; }
+    td:first-child { width:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Non<span>Client</span></div>
+    <div class="tag">Launcher Minecraft z wbudowanym HUD – od 1.7.10 do 26.x</div>
+    <a class="btn" id="dl" href="https://github.com/non-client/Non-client/raw/main/NonClient.exe" download="NonClient.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg>
+      Pobierz NonClient
+    </a>
+    <div class="meta">Windows 10 / 11 · wersja 2.0.0</div>
+  </header>
+
+  <h2>Co jest w HUD</h2>
+  <div class="grid">
+    <div class="card"><b>FPS i CPS</b><p>Klatki na sekundę i kliknięcia lewym/prawym przyciskiem.</p></div>
+    <div class="card"><b>Keystrokes</b><p>Podgląd WASD, myszki i spacji na ekranie.</p></div>
+    <div class="card"><b>Zbroja i efekty</b><p>Wytrzymałość zbroi i czas działania mikstur.</p></div>
+    <div class="card"><b>Koordynaty</b><p>X, Y, Z i kierunek, w którą stronę patrzysz.</p></div>
+    <div class="card"><b>Zoom i Fullbright</b><p>Przybliżenie jak w Lunarze i pełna jasność.</p></div>
+    <div class="card"><b>Toggle Sprint</b><p>Sprint włączany jednym klawiszem.</p></div>
+  </div>
+
+  <h2>Klawisze</h2>
+  <table>
+    <tr><td><kbd>Prawy Shift</kbd></td><td>Menu HUD – włączanie modułów i przesuwanie myszką</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Zoom</td></tr>
+    <tr><td><kbd>V</kbd></td><td>Toggle Sprint</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Fullbright</td></tr>
+  </table>
+
+  <h2>Wspierane wersje</h2>
+  <div class="vers">
+    <span class="v">26.1 – 26.4.1</span>
+    <span class="v">1.21 – 1.21.11</span>
+    <span class="v">1.20 – 1.20.6</span>
+    <span class="v">1.19 – 1.19.4</span>
+    <span class="v">1.18 – 1.18.2</span>
+    <span class="v">1.17 – 1.17.1</span>
+    <span class="v">1.16 – 1.16.5</span>
+    <span class="v f">1.12.2 (Forge)</span>
+    <span class="v f">1.8.9 (Forge)</span>
+    <span class="v f">1.7.10 (Forge)</span>
+  </div>
+
+  <h2>Jak zainstalować</h2>
+  <ol>
+    <li>Kliknij <b>Pobierz NonClient</b> – plik <b>NonClient.exe</b> pobierze się od razu.</li>
+    <li>Uruchom plik. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>.</li>
+    <li>Wpisz nick, wybierz wersję przyciskiem wersji i kliknij <b>Graj</b>.</li>
+    <li>Launcher sam pobierze grę, Javę, Fabric lub Forge i mod HUD.</li>
+  </ol>
+
+  <div class="rev-locked" id="locked">Pobierz NonClient, żeby wystawić opinię.</div>
+
+  <section id="opinie">
+    <h2>Opinie</h2>
+    <div class="rev-box">
+      <div class="thanks">Dzięki za pobranie! Jak Ci się podoba NonClient? Zostaw opinię albo reakcję 👍 ❤️.</div>
+      <div class="rev-info">Do wystawienia opinii potrzebne jest konto GitHub.</div>
+      <div id="giscus-box"></div>
+    </div>
+  </section>
+
+  <footer>NonClient · nie jest powiązany z Mojang ani Microsoft</footer>
+</div>
+
+<script>
+  /* ====== USTAWIENIA GISCUS – wklej tu wartości z giscus.app ====== */
+  const GISCUS = {
+    repo:       "non-client/non-client.github.io",
+    repoId:     "R_kgDOWZ-t1A",
+    category:   "Announcements",
+    categoryId: "DIC_kwDOWZ-t1M4DN7t_"
+  };
+  /* ================================================================= */
+
+  const KEY = "nonclient_downloaded";
+  let giscusLoaded = false;
+
+  function loadGiscus() {
+    if (giscusLoaded) return;
+    giscusLoaded = true;
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.setAttribute("data-repo", GISCUS.repo);
+    s.setAttribute("data-repo-id", GISCUS.repoId);
+    s.setAttribute("data-category", GISCUS.category);
+    s.setAttribute("data-category-id", GISCUS.categoryId);
+    s.setAttribute("data-mapping", "specific");
+    s.setAttribute("data-term", "Opinie NonClient");
+    s.setAttribute("data-strict", "0");
+    s.setAttribute("data-reactions-enabled", "1");
+    s.setAttribute("data-emit-metadata", "0");
+    s.setAttribute("data-input-position", "top");
+    s.setAttribute("data-theme", "transparent_dark");
+    s.setAttribute("data-lang", "pl");
+    s.setAttribute("data-loading", "lazy");
+    s.crossOrigin = "anonymous";
+    s.async = true;
+    document.getElementById("giscus-box").appendChild(s);
+  }
+
+  function showReviews(scroll) {
+    document.getElementById("locked").style.display = "none";
+    const sec = document.getElementById("opinie");
+    sec.classList.add("show");
+    loadGiscus();
+    if (scroll) setTimeout(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }), 600);
+  }
+
+  // Po kliknięciu "Pobierz" pokazuje sekcję opinii
+  document.getElementById("dl").addEventListener("click", () => {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    showReviews(true);
+  });
+
+  // Kto już pobrał wcześniej, od razu widzi opinie
+  try { if (localStorage.getItem(KEY) === "1") showReviews(false); } catch (e) {}
+</script>
+</body>
+</html>
