@@ -21,6 +21,10 @@
   .btn:hover { background:var(--accent2); transform:translateY(-2px); }
   .btn svg { width:22px; height:22px; }
   .meta { color:var(--muted); font-size:13px; margin-top:12px; }
+  .online { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:6px 14px; border-radius:999px;
+            background:var(--panel); border:1px solid var(--line); font-size:14px; }
+  .online[hidden] { display:none; }
+  .online i { width:9px; height:9px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80; }
   h2 { font-size:22px; margin:44px 0 16px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; }
   .card { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:16px; }
@@ -66,6 +70,7 @@
       Pobierz NonClient
     </a>
     <div class="meta">Windows 10 / 11 · wersja 2.2.0</div>
+    <div class="online" id="online" hidden><i></i><span>Graczy online: <b id="online-n">0</b></span></div>
   </header>
 
   <h2>Co jest w HUD</h2>
@@ -119,7 +124,7 @@
     </div>
   </section>
 
-  <footer>NonClient · nie jest powiązany z Mojang ani Microsoft</footer>
+  <footer>NonClient · nie jest powiązany z Mojang ani Microsoft<br>NonClient wysyła anonimowy sygnał, że gra jest włączona, żeby pokazać liczbę graczy online. Nie wysyła nicku.</footer>
 </div>
 
 <script>
@@ -174,6 +179,27 @@
 
   // Kto już pobrał wcześniej, od razu widzi opinie
   try { if (localStorage.getItem(KEY) === "1") showReviews(false); } catch (e) {}
+
+  /* ====== LICZNIK GRACZY – adres licznika, bez ukośnika na końcu ====== */
+  const ONLINE_API = "https://easy-dog3928.byst.re";
+  /* ========================================================================== */
+
+  // Gdy licznik nie odpowiada, napis znika zamiast pokazywać błędną liczbę
+  async function refreshOnline() {
+    const box = document.getElementById("online");
+    try {
+      const r = await fetch(ONLINE_API + "/online", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const n = (await r.json()).online;
+      if (!Number.isInteger(n)) throw new Error("zła odpowiedź");
+      document.getElementById("online-n").textContent = n;
+      box.hidden = false;
+    } catch (e) {
+      box.hidden = true;
+    }
+  }
+  refreshOnline();
+  setInterval(refreshOnline, 30000);
 </script>
 </body>
 </html>
